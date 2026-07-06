@@ -48,7 +48,7 @@ st.html(f"""
 
 .hero {{
     position: relative;
-    background: rgba(255,255,255,0.88);
+    background: rgba(255,255,255,0.94);
     border-radius: 34px;
     padding: 38px 44px 30px 44px;
     margin-bottom: 26px;
@@ -155,13 +155,31 @@ st.html(f"""
 
 .info-card {{
     width: 285px;
-    background: rgba(255,255,255,0.94);
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: #ffffff;
     border: 1px solid #eadcff;
     border-radius: 16px;
     padding: 16px 20px;
     text-align: left;
     box-shadow: 0 12px 28px rgba(118, 78, 158, 0.09);
 }}
+
+.info-icon-circle {{
+    min-width: 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}}
+
+.icon-purple {{ background: #ece0ff; }}
+.icon-pink {{ background: #ffe1ea; }}
 
 .info-title {{
     color: #4d2e90;
@@ -176,50 +194,66 @@ st.html(f"""
     line-height: 1.45;
 }}
 
+/* ---- FORCE both side panels to be identical, fixed height ---- */
+div[data-testid="stHorizontalBlock"] {{
+    align-items: stretch !important;
+}}
+
+div[data-testid="column"] {{
+    display: flex !important;
+    flex-direction: column !important;
+}}
+
+div[data-testid="column"] > div {{
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+}}
+
 div[data-testid="stVerticalBlockBorderWrapper"] {{
-    background: rgba(255,255,255,0.91) !important;
+    background: #ffffff !important;
     border: 1.3px solid #eadcff !important;
     border-radius: 22px !important;
     box-shadow: 0 18px 45px rgba(92, 61, 130, 0.13) !important;
-    padding: 24px 28px 20px 28px !important;
-    min-height: 545px !important;
+    padding: 28px 30px 26px 30px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 650px !important;
+    height: 650px !important;
+}}
+
+div[data-testid="stVerticalBlockBorderWrapper"] > div[data-testid="stVerticalBlock"] {{
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
 }}
 
 .main-title {{
     color: #5a33a3;
     font-size: 23px;
     font-weight: 900;
-    margin-bottom: 14px;
-}}
-
-.model-box {{
-    background: #efe4ff;
-    color: #5b35a0;
-    padding: 12px 18px;
-    border-radius: 15px;
-    border-left: 7px solid #9b72df;
-    font-weight: 800;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }}
 
 .result-depressed {{
     background: linear-gradient(135deg, #ffe5ee, #fff0f6);
-    border-radius: 15px;
-    padding: 20px 22px;
+    border-radius: 16px;
+    padding: 24px 26px;
     color: #be1451;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 900;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }}
 
 .result-not {{
     background: linear-gradient(135deg, #e7fff7, #f1fffb);
-    border-radius: 15px;
-    padding: 20px 22px;
+    border-radius: 16px;
+    padding: 24px 26px;
     color: #13785b;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 900;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }}
 
 .prob-wrap {{
@@ -229,24 +263,24 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{
     color: #bd1450;
     font-weight: 900;
     margin-top: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }}
 
 .prob-label {{
-    font-size: 14px;
+    font-size: 14.5px;
 }}
 
 .prob-num {{
-    font-size: 24px;
+    font-size: 27px;
 }}
 
 .custom-progress {{
     width: 100%;
-    height: 11px;
+    height: 12px;
     background: #f2eef7;
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }}
 
 .custom-progress-fill {{
@@ -259,26 +293,35 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{
     background: #fff3d8;
     border: 1px solid #ffdca0;
     color: #765311;
-    padding: 15px 17px;
-    border-radius: 15px;
-    font-size: 13px;
-    line-height: 1.55;
-    margin-top: 16px;
+    padding: 17px 19px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-top: 4px;
 }}
 
 .person {{
     display: block;
-    width: 410px;
-    margin: 12px auto 0 auto;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
 }}
 
-.footer {{
+.person-wrap {{
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    flex: 1 1 auto;
+}}
+
+.footer-para {{
     text-align: center;
-    margin-top: 24px;
-    margin-bottom: 16px;
+    max-width: 720px;
+    margin: 26px auto 16px auto;
     color: #5d4b82;
-    font-weight: 750;
     font-size: 15.5px;
+    line-height: 1.6;
 }}
 
 div[data-testid="stSelectbox"] label,
@@ -306,7 +349,7 @@ div[data-testid="stSlider"] label {{
     padding: 14px;
     font-weight: 900;
     font-size: 16.5px;
-    margin-top: 27px;
+    margin-top: 18px;
 }}
 
 .stButton > button:hover {{
@@ -318,7 +361,9 @@ div[data-testid="stVerticalBlock"] {{
     gap: 0.48rem;
 }}
 </style>
+""")
 
+st.html(f"""
 <div class="hero">
     <img src="data:image/png;base64,{tree}" class="tree">
     <div class="sparkle-a">✦</div>
@@ -335,16 +380,25 @@ div[data-testid="stVerticalBlock"] {{
 
         <div class="info-row">
             <div class="info-card">
-                <div class="info-title">🛡️ Privasi Terjaga</div>
-                <div class="info-text">Data yang Anda masukkan aman dan tidak disimpan.</div>
+                <div class="info-icon-circle icon-purple">🛡️</div>
+                <div>
+                    <div class="info-title">Privasi Terjaga</div>
+                    <div class="info-text">Data yang Anda masukkan aman dan tidak disimpan.</div>
+                </div>
             </div>
             <div class="info-card">
-                <div class="info-title">🎯 Prediksi Akurat</div>
-                <div class="info-text">Menggunakan model machine learning terbaik.</div>
+                <div class="info-icon-circle icon-pink">🎯</div>
+                <div>
+                    <div class="info-title">Prediksi Akurat</div>
+                    <div class="info-text">Menggunakan model machine learning terbaik untuk hasil optimal.</div>
+                </div>
             </div>
             <div class="info-card">
-                <div class="info-title">💜 Peduli Kesehatan Mental</div>
-                <div class="info-text">Gunakan hasil ini sebagai langkah awal memahami diri.</div>
+                <div class="info-icon-circle icon-purple">💜</div>
+                <div>
+                    <div class="info-title">Peduli Kesehatan Mental</div>
+                    <div class="info-text">Gunakan hasil ini sebagai langkah awal memahami diri.</div>
+                </div>
             </div>
         </div>
     </div>
@@ -355,13 +409,13 @@ left, right = st.columns([1.78, 1], gap="medium")
 
 with left:
     with st.container(border=True):
-        st.html('<div class="main-title">📝 Masukkan Data Anda</div>')
+        st.html('<div class="main-title">📐 Masukkan Data Anda</div>')
 
         a, b, c = st.columns(3)
         with a:
             gender = st.selectbox("👥 Gender", ["Male", "Female"])
         with b:
-            age = st.number_input("🗓️ Age (Usia)", 15, 40, 24, step=1)
+            age = st.number_input("🗓️ Age", 15, 40, 24, step=1)
         with c:
             academic_pressure = st.slider("📈 Academic Pressure", 0, 5, 3)
 
@@ -386,23 +440,23 @@ with left:
                 ["Yes", "No"]
             )
         with h:
-            study_hours = st.number_input("📖 Study Hours (Jam Belajar)", 0, 24, 6, step=1)
+            study_hours = st.number_input("📖 Study Hours", 0, 24, 6, step=1)
         with i:
             financial_stress = st.slider("💸 Financial Stress", 0, 5, 3)
 
-        j, k = st.columns([1, 1.75])
+        j, _, _ = st.columns(3)
         with j:
             family_history = st.selectbox(
                 "👨‍👩‍👧 Family History of Mental Illness",
                 ["Yes", "No"]
             )
-        with k:
-            predict_button = st.button("🧠 PREDICT NOW ➜")
+
+        st.html('<div style="margin-top:auto;"></div>')
+        predict_button = st.button("🧠 PREDICT NOW ➜")
 
 with right:
     with st.container(border=True):
         st.html('<div class="main-title">📊 Prediction Result</div>')
-        st.html(f'<div class="model-box">Model: {best_model_name}</div>')
 
         if predict_button:
             input_data = pd.DataFrame({
@@ -457,10 +511,10 @@ with right:
         </div>
         """)
 
-        st.html(f'<img src="data:image/png;base64,{person}" class="person">')
+        st.html(f'<div class="person-wrap"><img src="data:image/png;base64,{person}" class="person"></div>')
 
 st.html("""
-<div class="footer">
+<div class="footer-para">
     🧠 <b>Ingat:</b> Kesehatan mental sama pentingnya dengan kesehatan fisik.
     Jaga diri, peduli diri, dan jangan ragu untuk meminta bantuan. 💜
 </div>
